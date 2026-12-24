@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  const { Parser, Formatter, Storage, Viewer } = globalThis.JsonPrism;
+  const { Parser, Formatter, Storage, Viewer } = globalThis.PureJSON;
 
   const rawInput = document.getElementById('raw-input');
   const inputStatus = document.getElementById('input-status');

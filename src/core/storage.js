@@ -1,9 +1,9 @@
 (function (root) {
   'use strict';
 
-  const ns = (root.JsonPrism = root.JsonPrism || {});
+  const ns = (root.PureJSON = root.PureJSON || {});
 
-  const STORAGE_KEY = 'jsonPrismSettings';
+  const STORAGE_KEY = 'purejsonSettings';
 
   const DEFAULT_SETTINGS = {
     enabled: true,

@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  const { Parser, Formatter, Storage } = globalThis.JsonPrism;
+  const { Parser, Formatter, Storage } = globalThis.PureJSON;
 
   const toggleEnabled = document.getElementById('toggle-enabled');
   const jsonInput = document.getElementById('json-input');

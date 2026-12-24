@@ -1,7 +1,7 @@
 (function (root) {
   'use strict';
 
-  const ns = (root.JsonPrism = root.JsonPrism || {});
+  const ns = (root.PureJSON = root.PureJSON || {});
 
   const XSSI_RE = /^\)\]\}',?\r?\n/;
   const MAX_SAFE_INT_STR = String(Number.MAX_SAFE_INTEGER); // 9007199254740991

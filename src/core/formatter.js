@@ -1,7 +1,7 @@
 (function (root) {
   'use strict';
 
-  const ns = (root.JsonPrism = root.JsonPrism || {});
+  const ns = (root.PureJSON = root.PureJSON || {});
 
   const SIMPLE_KEY_RE = /^[A-Za-z_$][A-Za-z0-9_$]*$/;
   const HEX_COLOR_RE = /^#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/;

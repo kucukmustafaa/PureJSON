@@ -5,6 +5,20 @@
 
 A sleek, dependency-free Manifest V3 browser extension: JSON beautifier, interactive tree inspector, and live split-pane studio.
 
+## Screenshots
+
+**Tree view (dark)**
+
+![Tree view, dark theme](docs/tree-obsidian.png)
+
+**Tree view (light)**
+
+![Tree view, light theme](docs/tree-paper.png)
+
+**Live Studio**
+
+![Live Studio](docs/studio.png)
+
 ## Features
 
 - **Automatic JSON detection**: Safely detects `application/json`, `application/*+json`, `text/json` and local `.json` files. Regular web pages (`text/html`) are never touched. Compatible with Chrome's built-in `.json-formatter-container`.

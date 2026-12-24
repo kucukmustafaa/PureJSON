@@ -1,7 +1,7 @@
 (function (root) {
   'use strict';
 
-  const ns = (root.JsonPrism = root.JsonPrism || {});
+  const ns = (root.PureJSON = root.PureJSON || {});
 
   function addSubtree(node, set) {
     if (!node || set.has(node.id)) return;

@@ -1,7 +1,7 @@
 (function (root) {
   'use strict';
 
-  const ns = (root.JsonPrism = root.JsonPrism || {});
+  const ns = (root.PureJSON = root.PureJSON || {});
 
   const XSSI_RE = /^\)\]\}',?\r?\n/;
   const HTML_CONTENT_TYPES = new Set(['text/html', 'application/xhtml+xml']);

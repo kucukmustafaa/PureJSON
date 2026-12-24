@@ -1,7 +1,7 @@
 (function (root) {
   'use strict';
 
-  const ns = root.JsonPrism;
+  const ns = root.PureJSON;
   if (!ns || !ns.Detector || !ns.Parser || !ns.Storage || !ns.Viewer) {
     return;
   }
