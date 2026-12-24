@@ -1,0 +1,16 @@
+{
+  "name": "purejson",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/kucukmustafaa/PureJSON.git" },
+  "description": "PureJSON — Dependency-free Manifest V3 JSON beautifier, tree inspector, and live studio.",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "icons": "node scripts/generate-icons.mjs",
+    "build": "node scripts/build.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

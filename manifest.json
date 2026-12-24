@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "PureJSON",
+  "version": "1.0.0",
+  "description": "Modern, lossless JSON beautifier and interactive tree inspector with themes, regex search, JSONPath breadcrumbs, and live studio.",
+  "permissions": ["storage"],
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "PureJSON",
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "run_at": "document_end",
+      "js": [
+        "src/core/parser.js",
+        "src/core/formatter.js",
+        "src/core/search.js",
+        "src/core/detector.js",
+        "src/core/storage.js",
+        "src/ui/viewer-styles.js",
+        "src/ui/viewer.js",
+        "src/content/content.js"
+      ]
+    }
+  ]
+}

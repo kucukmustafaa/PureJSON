@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PureJSON — Live Studio</title>
+  <link rel="stylesheet" href="playground.css" />
+</head>
+<body>
+  <div class="studio">
+    <header class="topbar">
+      <div class="brand">
+        <img src="../../icons/icon-32.png" alt="PureJSON" class="logo" />
+        <span class="name">PureJSON</span>
+        <span class="tag">Studio</span>
+      </div>
+
+      <div class="toolbar-actions">
+        <button type="button" class="btn btn-primary" id="btn-format">Format</button>
+        <button type="button" class="btn" id="btn-minify">Minify</button>
+        <button type="button" class="btn" id="btn-sort">Sort A–Z</button>
+        <button type="button" class="btn" id="btn-sample">Load Sample</button>
+        <label class="btn file-btn">
+          Upload .json
+          <input type="file" id="file-input" accept=".json,application/json,text/plain" hidden />
+        </label>
+        <button type="button" class="btn btn-ghost" id="btn-clear">Clear</button>
+      </div>
+    </header>
+
+    <main class="split" id="split">
+      <section class="pane pane-left" id="pane-left">
+        <div class="pane-header">
+          <span>RAW INPUT</span>
+          <span class="status-badge" id="input-status">Ready</span>
+        </div>
+
+        <div class="drop-zone" id="drop-zone">
+          <textarea
+            id="raw-input"
+            class="raw-editor"
+            spellcheck="false"
+            placeholder="Paste JSON here or drag & drop a .json file…"
+          ></textarea>
+          <div class="drop-overlay" id="drop-overlay">Drop .json file to inspect</div>
+        </div>
+
+        <div class="error-banner" id="error-banner" hidden></div>
+      </section>
+
+      <div class="splitter" id="splitter" title="Drag to resize panes"></div>
+
+      <section class="pane pane-right" id="pane-right">
+        <div id="viewer-host" class="viewer-host"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          Paste valid JSON on the left to inspect it interactively.
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../core/parser.js"></script>
+  <script src="../core/formatter.js"></script>
+  <script src="../core/search.js"></script>
+  <script src="../core/storage.js"></script>
+  <script src="../ui/viewer-styles.js"></script>
+  <script src="../ui/viewer.js"></script>
+  <script src="playground.js"></script>
+</body>
+</html>

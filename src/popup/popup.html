@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PureJSON</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup">
+    <header class="header">
+      <div class="brand">
+        <img src="../../icons/icon-32.png" alt="PureJSON" class="logo" />
+        <div>
+          <div class="title">PureJSON</div>
+          <div class="subtitle">Beautifier &amp; Tree Inspector</div>
+        </div>
+      </div>
+      <label class="switch" title="Enable or disable automatic formatting on JSON pages">
+        <input type="checkbox" id="toggle-enabled" />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button type="button" class="tab active" data-tab="format" role="tab" aria-selected="true">
+        Quick Format
+      </button>
+      <button type="button" class="tab" data-tab="settings" role="tab" aria-selected="false">
+        Settings
+      </button>
+    </nav>
+
+    <main class="content">
+      <!-- Quick Format Tab -->
+      <section class="panel active" id="panel-format">
+        <div class="status-row">
+          <span class="badge badge-idle" id="json-status">Paste JSON to validate</span>
+          <span class="meta" id="json-meta"></span>
+        </div>
+
+        <textarea
+          id="json-input"
+          class="editor"
+          spellcheck="false"
+          placeholder='{"name": "PureJSON", "awesome": true, "features": ["tree", "search", "themes"]}'
+        ></textarea>
+
+        <div class="error-box" id="error-box" hidden></div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="btn-format-2">Format (2)</button>
+          <button type="button" class="btn" id="btn-format-4">Format (4)</button>
+          <button type="button" class="btn" id="btn-minify">Minify</button>
+          <button type="button" class="btn" id="btn-sort">Sort A–Z</button>
+          <button type="button" class="btn" id="btn-copy">Copy</button>
+          <button type="button" class="btn btn-ghost" id="btn-clear">Clear</button>
+        </div>
+
+        <button type="button" class="studio-btn" id="btn-open-studio">
+          <span>Open Full Studio (Split View)</span>
+          <span class="arrow">↗</span>
+        </button>
+      </section>
+
+      <!-- Settings Tab -->
+      <section class="panel" id="panel-settings">
+        <div class="setting-group">
+          <div class="group-label">Theme</div>
+          <div class="theme-grid" id="theme-grid">
+            <button type="button" class="theme-card" data-theme="system">
+              <span class="swatch-pair"><i style="background:#0b0f19"></i><i style="background:#f8fafc"></i></span>
+              <span>System</span>
+            </button>
+            <button type="button" class="theme-card" data-theme="obsidian">
+              <span class="swatch-pair"><i style="background:#0b0f19"></i><i style="background:#38bdf8"></i></span>
+              <span>Obsidian</span>
+            </button>
+            <button type="button" class="theme-card" data-theme="paper">
+              <span class="swatch-pair"><i style="background:#ffffff"></i><i style="background:#0284c7"></i></span>
+              <span>Paper</span>
+            </button>
+            <button type="button" class="theme-card" data-theme="nord">
+              <span class="swatch-pair"><i style="background:#2e3440"></i><i style="background:#88c0d0"></i></span>
+              <span>Nord</span>
+            </button>
+            <button type="button" class="theme-card" data-theme="tokyo">
+              <span class="swatch-pair"><i style="background:#1a1b26"></i><i style="background:#bb9af7"></i></span>
+              <span>Tokyo</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">Indentation</div>
+              <div class="setting-desc">Spacing used in Pretty view and Copy</div>
+            </div>
+            <select id="select-indent" class="select">
+              <option value="2">2 spaces</option>
+              <option value="4">4 spaces</option>
+              <option value="tab">Tab</option>
+            </select>
+          </div>
+
+          <label class="setting-row">
+            <div>
+              <div class="setting-title">Sort object keys</div>
+              <div class="setting-desc">Alphabetize keys in Tree and Pretty views</div>
+            </div>
+            <input type="checkbox" id="opt-sort" class="chk" />
+          </label>
+
+          <label class="setting-row">
+            <div>
+              <div class="setting-title">Line numbers</div>
+              <div class="setting-desc">Show gutter line numbers in Pretty view</div>
+            </div>
+            <input type="checkbox" id="opt-lines" class="chk" />
+          </label>
+
+          <label class="setting-row">
+            <div>
+              <div class="setting-title">Item counts</div>
+              <div class="setting-desc">Display key/item counts next to containers</div>
+            </div>
+            <input type="checkbox" id="opt-counts" class="chk" />
+          </label>
+
+          <label class="setting-row">
+            <div>
+              <div class="setting-title">Auto-link URLs</div>
+              <div class="setting-desc">Make http/https strings clickable links</div>
+            </div>
+            <input type="checkbox" id="opt-urls" class="chk" />
+          </label>
+
+          <label class="setting-row">
+            <div>
+              <div class="setting-title">Color swatches</div>
+              <div class="setting-desc">Preview hex, rgb(), and hsl() color strings</div>
+            </div>
+            <input type="checkbox" id="opt-colors" class="chk" />
+          </label>
+
+          <label class="setting-row">
+            <div>
+              <div class="setting-title">Timestamp badges</div>
+              <div class="setting-desc">Decode ISO-8601 &amp; Unix epoch timestamps</div>
+            </div>
+            <input type="checkbox" id="opt-timestamps" class="chk" />
+          </label>
+        </div>
+
+        <div class="hint">
+          Changes sync automatically across tabs and open JSON pages.
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script src="../core/parser.js"></script>
+  <script src="../core/formatter.js"></script>
+  <script src="../core/storage.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
