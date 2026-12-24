@@ -51,7 +51,7 @@
       display: 'none',
       padding: '7px 13px',
       borderRadius: '8px',
-      border: '1px solid rgba(56, 189, 248, 0.5)',
+      border: '1px solid rgba(74, 144, 217, 0.5)',
       background: '#0f172a',
       color: '#e2e8f0',
       fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif',

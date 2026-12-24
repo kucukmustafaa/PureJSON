@@ -23,42 +23,42 @@
   --jp-font-mono: "JetBrains Mono", "Fira Code", "SF Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* Default: Obsidian (Dark) */
-  --jp-bg: #0b0f19;
-  --jp-surface: #111827;
-  --jp-surface-2: #172033;
-  --jp-surface-hover: #1e293b;
-  --jp-border: rgba(148, 163, 184, 0.14);
-  --jp-border-strong: rgba(148, 163, 184, 0.28);
-  --jp-fg: #e2e8f0;
-  --jp-fg-muted: #94a3b8;
-  --jp-fg-dim: #64748b;
-  --jp-accent: #38bdf8;
-  --jp-accent-2: #818cf8;
-  --jp-accent-soft: rgba(56, 189, 248, 0.14);
-  --jp-accent-border: rgba(56, 189, 248, 0.42);
-  --jp-guide: rgba(148, 163, 184, 0.13);
-  --jp-row-hover: rgba(148, 163, 184, 0.065);
-  --jp-row-selected: rgba(56, 189, 248, 0.1);
+  --jp-bg: #1e1e1e;
+  --jp-surface: #252526;
+  --jp-surface-2: #2d2d2d;
+  --jp-surface-hover: #333333;
+  --jp-border: rgba(255, 255, 255, 0.10);
+  --jp-border-strong: rgba(255, 255, 255, 0.20);
+  --jp-fg: #d4d4d4;
+  --jp-fg-muted: #a0a0a0;
+  --jp-fg-dim: #707070;
+  --jp-accent: #4a90d9;
+  --jp-accent-2: #4a90d9;
+  --jp-accent-soft: rgba(74, 144, 217, 0.15);
+  --jp-accent-border: rgba(74, 144, 217, 0.45);
+  --jp-guide: rgba(255, 255, 255, 0.10);
+  --jp-row-hover: rgba(255, 255, 255, 0.05);
+  --jp-row-selected: rgba(74, 144, 217, 0.14);
   --jp-match-bg: rgba(250, 204, 21, 0.2);
   --jp-match-border: rgba(250, 204, 21, 0.55);
   --jp-match-active-bg: rgba(249, 115, 22, 0.34);
   --jp-match-active-border: #fb923c;
-  --jp-warn: #fbbf24;
-  --jp-warn-soft: rgba(251, 191, 36, 0.14);
-  --jp-err: #f87171;
-  --jp-err-soft: rgba(248, 113, 113, 0.15);
-  --jp-ok: #34d399;
+  --jp-warn: #cca700;
+  --jp-warn-soft: rgba(204, 167, 0, 0.14);
+  --jp-err: #f14c4c;
+  --jp-err-soft: rgba(241, 76, 76, 0.15);
+  --jp-ok: #6a9955;
   --jp-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
 
   /* Syntax tokens */
-  --jp-key: #7dd3fc;
-  --jp-string: #86efac;
-  --jp-link: #38bdf8;
-  --jp-number: #fdba74;
-  --jp-bool: #c4b5fd;
-  --jp-null: #94a3b8;
-  --jp-punct: #64748b;
-  --jp-preview: #64748b;
+  --jp-key: #9cdcfe;
+  --jp-string: #ce9178;
+  --jp-link: #4a90d9;
+  --jp-number: #b5cea8;
+  --jp-bool: #569cd6;
+  --jp-null: #808080;
+  --jp-punct: #808080;
+  --jp-preview: #707070;
 
   display: flex;
   flex-direction: column;
@@ -77,41 +77,41 @@
 
 /* Paper (Light) */
 .jp-app[data-theme="paper"] {
-  --jp-bg: #f8fafc;
-  --jp-surface: #ffffff;
-  --jp-surface-2: #f1f5f9;
-  --jp-surface-hover: #e2e8f0;
-  --jp-border: rgba(15, 23, 42, 0.1);
-  --jp-border-strong: rgba(15, 23, 42, 0.22);
-  --jp-fg: #0f172a;
-  --jp-fg-muted: #475569;
-  --jp-fg-dim: #94a3b8;
-  --jp-accent: #0284c7;
-  --jp-accent-2: #6366f1;
-  --jp-accent-soft: rgba(2, 132, 199, 0.1);
-  --jp-accent-border: rgba(2, 132, 199, 0.35);
-  --jp-guide: rgba(15, 23, 42, 0.1);
-  --jp-row-hover: rgba(15, 23, 42, 0.04);
-  --jp-row-selected: rgba(2, 132, 199, 0.08);
+  --jp-bg: #ffffff;
+  --jp-surface: #f3f3f3;
+  --jp-surface-2: #ebebeb;
+  --jp-surface-hover: #dedede;
+  --jp-border: rgba(0, 0, 0, 0.12);
+  --jp-border-strong: rgba(0, 0, 0, 0.25);
+  --jp-fg: #1f1f1f;
+  --jp-fg-muted: #5c5c5c;
+  --jp-fg-dim: #999999;
+  --jp-accent: #0066cc;
+  --jp-accent-2: #0066cc;
+  --jp-accent-soft: rgba(0, 102, 204, 0.10);
+  --jp-accent-border: rgba(0, 102, 204, 0.40);
+  --jp-guide: rgba(0, 0, 0, 0.12);
+  --jp-row-hover: rgba(0, 0, 0, 0.04);
+  --jp-row-selected: rgba(0, 102, 204, 0.09);
   --jp-match-bg: rgba(250, 204, 21, 0.35);
   --jp-match-border: rgba(202, 138, 4, 0.55);
   --jp-match-active-bg: rgba(249, 115, 22, 0.3);
   --jp-match-active-border: #ea580c;
-  --jp-warn: #b45309;
-  --jp-warn-soft: rgba(217, 119, 6, 0.12);
-  --jp-err: #dc2626;
-  --jp-err-soft: rgba(220, 38, 38, 0.1);
-  --jp-ok: #059669;
+  --jp-warn: #946800;
+  --jp-warn-soft: rgba(148, 104, 0, 0.12);
+  --jp-err: #cd3131;
+  --jp-err-soft: rgba(205, 49, 49, 0.10);
+  --jp-ok: #2e7d32;
   --jp-shadow: 0 10px 26px rgba(15, 23, 42, 0.14);
 
-  --jp-key: #0369a1;
-  --jp-string: #15803d;
-  --jp-link: #0284c7;
-  --jp-number: #c2410c;
-  --jp-bool: #6d28d9;
-  --jp-null: #64748b;
-  --jp-punct: #94a3b8;
-  --jp-preview: #94a3b8;
+  --jp-key: #0451a5;
+  --jp-string: #a31515;
+  --jp-link: #0066cc;
+  --jp-number: #098658;
+  --jp-bool: #0000ff;
+  --jp-null: #707070;
+  --jp-punct: #707070;
+  --jp-preview: #999999;
 }
 
 /* Nord */
@@ -223,8 +223,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, var(--jp-accent), var(--jp-accent-2));
-  color: #0b0f19;
+  background: var(--jp-accent);
+  color: #ffffff;
   font-family: var(--jp-font-mono);
   font-size: 11px;
   font-weight: 800;
@@ -392,7 +392,7 @@
 
 .jp-btn-primary:hover {
   background: var(--jp-accent);
-  color: #0b0f19;
+  color: #ffffff;
   border-color: var(--jp-accent);
 }
 
@@ -597,7 +597,7 @@
 .jp-link {
   color: var(--jp-link);
   text-decoration: none;
-  border-bottom: 1px dashed rgba(56, 189, 248, 0.45);
+  border-bottom: 1px dashed rgba(74, 144, 217, 0.5);
 }
 
 .jp-link:hover {

@@ -22,8 +22,8 @@
   "updatedAt": "2026-12-24T08:51:53Z",
   "epochSeconds": 1766566313,
   "brandColors": {
-    "cyan": "#38bdf8",
-    "violet": "#818cf8",
+    "cyan": "#4a90d9",
+    "violet": "#9cdcfe",
     "overlay": "rgba(15, 23, 42, 0.72)"
   },
   "links": {

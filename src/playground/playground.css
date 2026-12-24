@@ -1,17 +1,17 @@
 :root {
-  --bg: #0b0f19;
-  --surface: #111827;
-  --surface-2: #172033;
-  --border: rgba(148, 163, 184, 0.16);
-  --border-strong: rgba(148, 163, 184, 0.3);
-  --fg: #e2e8f0;
-  --fg-muted: #94a3b8;
-  --fg-dim: #64748b;
-  --accent: #38bdf8;
-  --accent-soft: rgba(56, 189, 248, 0.14);
-  --ok: #34d399;
-  --err: #f87171;
-  --err-soft: rgba(248, 113, 113, 0.15);
+  --bg: #1e1e1e;
+  --surface: #252526;
+  --surface-2: #2d2d2d;
+  --border: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.20);
+  --fg: #d4d4d4;
+  --fg-muted: #a0a0a0;
+  --fg-dim: #707070;
+  --accent: #4a90d9;
+  --accent-soft: rgba(74, 144, 217, 0.15);
+  --ok: #6a9955;
+  --err: #f14c4c;
+  --err-soft: rgba(241, 76, 76, 0.15);
   --mono: "JetBrains Mono", "Fira Code", "SF Mono", ui-monospace, Menlo, monospace;
 }
 
@@ -73,7 +73,7 @@ html, body {
   letter-spacing: 0.06em;
   color: var(--accent);
   background: var(--accent-soft);
-  border: 1px solid rgba(56, 189, 248, 0.4);
+  border: 1px solid rgba(74, 144, 217, 0.45);
   padding: 2px 7px;
   border-radius: 999px;
 }
@@ -106,12 +106,12 @@ html, body {
 .btn-primary {
   background: var(--accent-soft);
   color: var(--accent);
-  border-color: rgba(56, 189, 248, 0.45);
+  border-color: rgba(74, 144, 217, 0.5);
 }
 
 .btn-primary:hover {
   background: var(--accent);
-  color: #0b0f19;
+  color: #ffffff;
 }
 
 .btn-ghost {

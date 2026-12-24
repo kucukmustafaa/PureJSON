@@ -10,35 +10,12 @@ fs.mkdirSync(ICONS_DIR, { recursive: true });
 
 // Write crisp source SVG
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
-  <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0f172a"/>
-      <stop offset="55%" stop-color="#13192b"/>
-      <stop offset="100%" stop-color="#1e1b4b"/>
-    </linearGradient>
-    <linearGradient id="border" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.55"/>
-      <stop offset="50%" stop-color="#818cf8" stop-opacity="0.3"/>
-      <stop offset="100%" stop-color="#a855f7" stop-opacity="0.55"/>
-    </linearGradient>
-    <linearGradient id="prism" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#22d3ee"/>
-      <stop offset="50%" stop-color="#60a5fa"/>
-      <stop offset="100%" stop-color="#a78bfa"/>
-    </linearGradient>
-    <radialGradient id="glow" cx="50%" cy="45%" r="55%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#bg)"/>
-  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#glow)"/>
-  <rect x="5.5" y="5.5" width="117" height="117" rx="26.5" fill="none" stroke="url(#border)" stroke-width="3"/>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="#2d2d2d"/>
   <path d="M47 30C37 30 34 35 34 45V51C34 58 31 61 25 64C31 67 34 70 34 77V83C34 93 37 98 47 98"
-        fill="none" stroke="url(#prism)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+        fill="none" stroke="#4a90d9" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M81 30C91 30 94 35 94 45V51C94 58 97 61 103 64C97 67 94 70 94 77V83C94 93 91 98 81 98"
-        fill="none" stroke="url(#prism)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-  <polygon points="64,46 77,64 64,82 51,64" fill="url(#prism)"/>
+        fill="none" stroke="#4a90d9" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="64" cy="64" r="8" fill="#d4d4d4"/>
 </svg>
 `;
 
@@ -178,57 +155,14 @@ function samplePixel(u, v) {
   const bgAlpha = clamp(0.5 - bgDist);
   if (bgAlpha <= 0) return [0, 0, 0, 0];
 
-  const tDiag = clamp((u + v) / 256);
-  // Dark slate -> deep indigo gradient
-  let col = tDiag < 0.55
-    ? mixRgb([15, 23, 42], [19, 25, 43], tDiag / 0.55)
-    : mixRgb([19, 25, 43], [30, 27, 75], (tDiag - 0.55) / 0.45);
+  let col = [45, 45, 45];
 
-  // Subtle cyan center glow
-  const glowDist = Math.hypot(u - 64, v - 58) / 68;
-  const glow = clamp(1 - glowDist) ** 2 * 0.24;
-  col = mixRgb(col, [56, 189, 248], glow);
-
-  // Inner subtle rim border
-  const rimDist = Math.abs(bgDist + 1.8) - 1.4;
-  const rimAlpha = clamp(0.5 - rimDist);
-  if (rimAlpha > 0) {
-    const rimCol = tDiag < 0.5
-      ? mixRgb([56, 189, 248], [129, 140, 248], tDiag * 2)
-      : mixRgb([129, 140, 248], [168, 85, 247], (tDiag - 0.5) * 2);
-    col = mixRgb(col, rimCol, rimAlpha * 0.55);
-  }
-
-  // Cyan -> Blue -> Violet prism gradient
-  const pGrad = tDiag < 0.5
-    ? mixRgb([34, 211, 238], [96, 165, 250], tDiag * 2)
-    : mixRgb([96, 165, 250], [167, 139, 250], (tDiag - 0.5) * 2);
-
-  // Soft outer glow behind emblem
-  const dLeft = sdLeftBrace(u, v);
-  const dRight = sdLeftBrace(128 - u, v);
-  const dBraces = Math.min(dLeft, dRight);
-  const dPrism = sdDiamond(u, v, 64, 64, 13, 19);
-
-  const emblemGlow = clamp(1 - Math.min(Math.max(dBraces - 4.5, 0), Math.max(dPrism, 0)) / 18) ** 2 * 0.26;
-  col = mixRgb(col, pGrad, emblemGlow);
-
-  // Crisp braces stroke (width 9px => half-width 4.5px)
+  const dBraces = Math.min(sdLeftBrace(u, v), sdLeftBrace(128 - u, v));
   const braceAlpha = clamp(0.5 - (dBraces - 4.6));
-  if (braceAlpha > 0) {
-    col = mixRgb(col, pGrad, braceAlpha);
-  }
+  if (braceAlpha > 0) col = mixRgb(col, [74, 144, 217], braceAlpha);
 
-  // Center diamond prism
-  const prismAlpha = clamp(0.5 - dPrism);
-  if (prismAlpha > 0) {
-    // Faceted highlight on upper-left facet for prism look
-    const facet = (u < 64 && v < 64) ? 0.34 : (u >= 64 && v < 64) ? 0.14 : (u < 64 ? 0.04 : -0.1);
-    const facetCol = facet >= 0
-      ? mixRgb(pGrad, [255, 255, 255], facet)
-      : mixRgb(pGrad, [15, 23, 42], -facet);
-    col = mixRgb(col, facetCol, prismAlpha);
-  }
+  const dot = clamp(0.5 - (Math.hypot(u - 64, v - 64) - 8));
+  if (dot > 0) col = mixRgb(col, [212, 212, 212], dot);
 
   return [col[0], col[1], col[2], bgAlpha];
 }
